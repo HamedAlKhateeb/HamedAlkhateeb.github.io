@@ -16,6 +16,7 @@ created: '2026-12-14'
 modified: '2026-12-14'
 lang: ar
 aliases:
+  - ar/economy-of-understanding-and-value-in-the-age-of-machine-spectacle
   - ar/اقتصاد-الفهم-والقيمة-في-عصر-استعراض-الآلة
 ---
 
