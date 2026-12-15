@@ -27,7 +27,7 @@ export default (() => {
     const url = new URL(origin + "/")
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
-    const iconPath = joinSegments(baseDir, "static/thumbnails/icon.png")
+    const iconPath = joinSegments(baseDir, "static/thumbnails/icon.png") + "?v=2"
 
     // Canonical URL: preserve trailing `/` for folder indexes (Cloudflare Pages 308s
     // `/ar/articles` -> `/ar/articles/`) and percent-encode non-ASCII slugs so
@@ -69,7 +69,7 @@ export default (() => {
     // النسخة المربعة 1200×1200: تظهر كاملة في واتساب، وقص المنصات العريضة
     // (لينكدإن/X) لمنتصفها يعيد إظهار اللوحة الأصلية كاملة
     const ogImageDefaultPath = useDefaultOg
-      ? `${origin}/static/thumbnails/og-image-square.jpg`
+      ? `${origin}/static/thumbnails/og-image-square.jpg?v=2`
       : resolveOgImage(String(frontmatterImage))
     const ogImageExt =
       getFileExtension(ogImageDefaultPath)?.replace(/^\./, "").toLowerCase() ?? "jpeg"
@@ -247,7 +247,8 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        <link rel="icon" type="image/png" href={iconPath} />
+        <link rel="apple-touch-icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
         <meta
