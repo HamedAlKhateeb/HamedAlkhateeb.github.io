@@ -179,7 +179,7 @@ export default (() => {
             <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
             <link
               rel="stylesheet"
-              href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+              href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Noto+Sans+Arabic:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
             />
             {cfg.theme.typography.title && (
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
@@ -188,8 +188,8 @@ export default (() => {
         )}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#F6F7F4" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13181A" />
+        <meta name="theme-color" content="#FAF7EE" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181B" />
 
         <meta property="og:site_name" content={cfg.pageTitle}></meta>
         <meta property="og:title" content={title} />

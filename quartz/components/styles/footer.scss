@@ -1,53 +1,57 @@
-footer {
-  width: 100%;
-  max-width: var(--reading-width, 880px);
-  margin: var(--space-10, 40px) auto var(--space-12, 48px) auto;
-  padding: var(--space-6, 24px) var(--space-4, 16px) 0 var(--space-4, 16px);
-  border-top: 1px solid var(--border-subtle);
+footer.field-footer {
+  width: 92%;
+  max-width: var(--reading-width, 1120px);
+  margin: 0 auto 36px auto;
+  padding: 28px var(--field-pad, 36px);
+  border-top: var(--field-rule, 1px dashed var(--ed-line));
+  border-inline: var(--field-rule, 1px dashed var(--ed-line));
+  border-bottom: var(--field-rule, 1px dashed var(--ed-line));
+  background: var(--ed-paper, var(--bg-canvas));
   box-sizing: border-box;
-  text-align: center;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-3, 12px);
-  color: var(--text-secondary);
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--ed-muted, var(--text-secondary));
   font-family: var(--font-arabic-ui);
-  font-size: var(--text-sm, 0.875rem);
+  font-size: 0.9rem;
 
-  & p {
-    margin: 0;
-    color: var(--text-secondary);
+  &[dir="ltr"] {
+    font-family: var(--font-english);
   }
 
-  & ul {
+  .field-footer-author {
+    color: var(--ed-muted, var(--text-secondary));
+    line-height: 1.6;
+  }
+
+  .field-footer-links {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    gap: var(--space-3, 12px);
+    gap: 10px 20px;
   }
 
-  & a {
+  a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 36px;
-    padding: 4px 10px;
-    border-radius: var(--radius-sm, 6px);
-    color: var(--text-secondary);
-    text-decoration: none;
+    padding: 2px 0;
+    color: var(--ed-text, var(--text-primary));
+    text-decoration: underline;
+    text-decoration-color: var(--ed-line, var(--border-subtle));
+    text-underline-offset: 4px;
     font-weight: 500;
     transition:
       color var(--duration-fast, 140ms) var(--ease-standard),
-      background-color var(--duration-fast, 140ms) var(--ease-standard);
+      text-decoration-color var(--duration-fast, 140ms) var(--ease-standard);
 
     &:hover {
-      color: var(--accent-primary-text);
-      background-color: var(--bg-muted);
+      color: var(--ed-red, var(--accent-primary-text));
+      text-decoration-color: var(--ed-red, var(--accent-primary-text));
     }
 
     &:focus-visible {
@@ -55,11 +59,10 @@ footer {
       box-shadow: var(--focus-ring);
     }
   }
+}
 
-  & svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-    vertical-align: middle;
+@media (max-width: 840px) {
+  footer.field-footer {
+    width: 96%;
   }
 }

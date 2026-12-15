@@ -1,88 +1,84 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { resolveRelative } from "../util/path"
 import { getDate } from "./Date"
+import { EXPERIENCE_EN, EDUCATION_EN } from "./profileData"
 
-const SectionIcon = ({ name }: { name: "pen" | "spark" | "compass" | "user" | "tag" | "book" | "layers" | "sigma" | "globe" }) => {
-  const props = {
-    width: "16",
-    height: "16",
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    "stroke-width": "1.75",
-    "stroke-linecap": "round" as const,
-    "stroke-linejoin": "round" as const,
-    "aria-hidden": "true" as const,
-  }
-  switch (name) {
-    case "pen":
-      return (
-        <svg {...props}>
-          <path d="M12 20h9" />
-          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-        </svg>
-      )
-    case "spark":
-      return (
-        <svg {...props}>
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-        </svg>
-      )
-    case "compass":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="10" />
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-        </svg>
-      )
-    case "user":
-      return (
-        <svg {...props}>
-          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-          <circle cx="12" cy="7" r="4" />
-        </svg>
-      )
-    case "tag":
-      return (
-        <svg {...props}>
-          <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z" />
-          <path d="M7 7h.01" />
-        </svg>
-      )
-    case "layers":
-      return (
-        <svg {...props}>
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-          <polyline points="2 12 12 17 22 12" />
-        </svg>
-      )
-    case "sigma":
-      return (
-        <svg {...props}>
-          <path d="M18 7V4H6l6 8-6 8h12v-3" />
-        </svg>
-      )
-    case "globe":
-      return (
-        <svg {...props}>
-          <circle cx="12" cy="12" r="10" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-        </svg>
-      )
-    default:
-      return (
-        <svg {...props}>
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-        </svg>
-      )
-  }
-}
+const HeroGeometricPlateEn = () => (
+  <div class="field-hero-plate" aria-hidden="true">
+    <svg viewBox="0 0 760 156" fill="none" xmlns="http://www.w3.org/2000/svg" class="field-hero-svg">
+      <defs>
+        <linearGradient id="tri-stroke-en" x1="0" y1="78" x2="760" y2="78" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="var(--ed-red)" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="var(--ed-blue)" stop-opacity="0.75" />
+          <stop offset="100%" stop-color="var(--ed-yellow)" stop-opacity="0.85" />
+        </linearGradient>
+      </defs>
+
+      <line x1="20" y1="78" x2="740" y2="78" stroke="var(--ed-line)" stroke-width="1" stroke-dasharray="4 4" />
+
+      <g transform="translate(110, 78)">
+        <circle r="54" stroke="var(--ed-line)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle r="40" stroke="var(--ed-blue)" stroke-width="1.2" stroke-opacity="0.65" />
+        <rect x="-28" y="-28" width="56" height="56" stroke="var(--ed-red)" stroke-width="1.3" fill="var(--ed-yellow-soft)" />
+        <rect x="-28" y="-28" width="56" height="56" transform="rotate(45)" stroke="var(--ed-blue)" stroke-width="1.3" fill="none" />
+        <polygon points="0,-18 18,0 0,18 -18,0" fill="var(--ed-yellow)" fill-opacity="0.35" stroke="var(--ed-yellow-deep)" stroke-width="1.1" />
+        <circle r="5" fill="var(--ed-red)" />
+        <line x1="-66" y1="0" x2="-46" y2="0" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="46" y1="0" x2="66" y2="0" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="0" y1="-66" x2="0" y2="-46" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="0" y1="46" x2="0" y2="66" stroke="var(--ed-tick)" stroke-width="1" />
+      </g>
+
+      <g transform="translate(215, 22)">
+        <rect x="0" y="0" width="330" height="112" stroke="var(--ed-line)" stroke-width="1" stroke-dasharray="4 4" fill="var(--ed-yellow-soft)" fill-opacity="0.45" />
+        <line x1="82.5" y1="0" x2="82.5" y2="112" stroke="var(--ed-line)" stroke-width="0.75" stroke-dasharray="2 3" />
+        <line x1="165" y1="0" x2="165" y2="112" stroke="var(--ed-line)" stroke-width="0.75" stroke-dasharray="2 3" />
+        <line x1="247.5" y1="0" x2="247.5" y2="112" stroke="var(--ed-line)" stroke-width="0.75" stroke-dasharray="2 3" />
+        <path
+          d="M 12 56 C 46 12, 84 12, 118 56 C 152 100, 190 100, 224 56 C 258 12, 294 12, 318 56"
+          stroke="url(#tri-stroke-en)"
+          stroke-width="2.4"
+          fill="none"
+        />
+        <path
+          d="M 12 56 C 50 92, 92 92, 132 56 C 172 20, 214 20, 254 56 C 280 80, 302 80, 318 56"
+          stroke="var(--ed-blue)"
+          stroke-width="1.2"
+          stroke-opacity="0.55"
+          stroke-dasharray="4 3"
+          fill="none"
+        />
+        <circle cx="65" cy="23" r="3.5" fill="var(--ed-red)" />
+        <circle cx="165" cy="56" r="4" fill="var(--ed-yellow)" stroke="var(--ed-ink)" stroke-width="1" />
+        <circle cx="271" cy="23" r="3.5" fill="var(--ed-blue)" />
+        <text
+          x="165"
+          y="102"
+          text-anchor="middle"
+          fill="var(--ed-muted)"
+          font-family="var(--font-code)"
+          font-size="10"
+          letter-spacing="1.2"
+        >
+          PDE · NUMERICAL ANALYSIS · PRODUCT
+        </text>
+      </g>
+
+      <g transform="translate(650, 78)">
+        <circle r="54" stroke="var(--ed-line)" stroke-width="1" stroke-dasharray="3 3" />
+        <circle r="40" stroke="var(--ed-red)" stroke-width="1.2" stroke-opacity="0.65" />
+        <rect x="-28" y="-28" width="56" height="56" stroke="var(--ed-blue)" stroke-width="1.3" fill="var(--ed-yellow-soft)" />
+        <rect x="-28" y="-28" width="56" height="56" transform="rotate(45)" stroke="var(--ed-red)" stroke-width="1.3" fill="none" />
+        <polygon points="0,-18 18,0 0,18 -18,0" fill="var(--ed-yellow)" fill-opacity="0.35" stroke="var(--ed-yellow-deep)" stroke-width="1.1" />
+        <circle r="5" fill="var(--ed-blue)" />
+        <line x1="-66" y1="0" x2="-46" y2="0" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="46" y1="0" x2="66" y2="0" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="0" y1="-66" x2="0" y2="-46" stroke="var(--ed-tick)" stroke-width="1" />
+        <line x1="0" y1="46" x2="0" y2="66" stroke="var(--ed-tick)" stroke-width="1" />
+      </g>
+    </svg>
+  </div>
+)
 
 export default (() => {
   const HomeArticles: QuartzComponent = (props: QuartzComponentProps) => {
@@ -106,7 +102,7 @@ export default (() => {
         return bDate.getTime() - aDate.getTime()
       })
 
-    const latestWritings = englishPages.slice(0, 10)
+    const latestWritings = englishPages.slice(0, 8)
 
     const englishMicro = allFiles
       .filter(
@@ -117,7 +113,7 @@ export default (() => {
         const bDate = b.dates?.published ?? new globalThis.Date("1970-01-01")
         return bDate.getTime() - aDate.getTime()
       })
-    const latestMicro = englishMicro.slice(0, 8)
+    const latestMicro = englishMicro.slice(0, 6)
 
     const tagCounts = new Map<string, number>()
     for (const page of englishPages) {
@@ -129,258 +125,299 @@ export default (() => {
     }
     const topTags = Array.from(tagCounts.entries())
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 8)
+      .slice(0, 10)
 
-    const categories: Array<{
-      icon: "book" | "layers" | "sigma" | "globe"
-      name: string
-      desc: string
-      slug: string
-    }> = [
+    const categories = [
       {
-        icon: "book",
+        index: "01",
         name: "Experiences",
-        desc: "Reflections on software, building tools, and workflows",
+        desc: "Reflections on software, building tools, and workflows.",
         slug: "Experiences/index",
       },
       {
-        icon: "layers",
+        index: "02",
         name: "Engineering",
-        desc: "Engineering problem solving, systems, and structures",
+        desc: "Engineering problem solving, systems, and structures.",
         slug: "Engineering/index",
       },
       {
-        icon: "sigma",
+        index: "03",
         name: "Math",
-        desc: "Mathematical explorations and foundations",
+        desc: "Applied mathematics, numerical methods, and foundations.",
         slug: "Math/index",
       },
       {
-        icon: "globe",
+        index: "04",
         name: "Culture",
-        desc: "Books, reading, and intellectual notes",
+        desc: "Books, reading, and intellectual notes.",
         slug: "Culture/index",
       },
     ]
 
     return (
-      <div class="alfarhan-home-container" dir="ltr">
-        <h1 class="sr-only">Hamed Alkhateeb — Seeking Clarity and Understanding</h1>
+      <div class="field-home alfarhan-home-container" dir="ltr">
+        {/* 1. Hero Section */}
+        <section class="field-band field-hero">
+          <div class="field-hero-eyebrow">
+            <span class="field-swatch swatch-red" />
+            <span class="field-swatch swatch-blue" />
+            <span class="field-swatch swatch-yellow" />
+            <span>APPLIED MATH · PRODUCT · WRITING</span>
+          </div>
+          <h1 class="field-hero-title">
+            Hamed Alkhateeb
+            <span class="field-hero-sub">
+              Product Management, Applied Mathematics &amp; Digital Writing
+            </span>
+          </h1>
+          <HeroGeometricPlateEn />
+        </section>
 
-        {/* Card 1: Latest Writings */}
-        {latestWritings.length > 0 && (
-          <section class="alfarhan-card-box tadwinat-box">
-            <div class="alfarhan-card-banner">
+        {/* 2. Intro & Action Strip */}
+        <section class="field-band field-strip">
+          <p class="field-strip-bio">
+            Product Manager &amp; Applied Mathematics researcher based in Egypt. I work at the
+            intersection of digital products, computational mechanics, engineering, and clear
+            technical writing.
+          </p>
+          <div class="field-strip-actions">
+            <a href="mailto:hsmefh@gmail.com" class="field-action">
+              <span>Get in touch</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#experience" class="field-link-underline">
+              Experience &amp; Education ↓
+            </a>
+          </div>
+        </section>
+
+        {/* 3. Experience Section */}
+        <section id="experience" class="field-band field-selection">
+          <div class="field-col-start">
+            <div class="field-label field-label-red">CAREER</div>
+            <h2 class="field-section-title">Experience</h2>
+            <p class="field-section-note">
+              Combining product management, quality assurance, and user-centered technical writing.
+            </p>
+            <div class="field-resources">
               <a
-                href={resolveRelative(fileData.slug!, "Experiences/index" as any)}
-                class="alfarhan-banner-right-link"
+                href="https://www.linkedin.com/in/hamed-al-khateeb-756661302/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="field-link-underline"
               >
-                <span class="alfarhan-icon-badge">
-                  <SectionIcon name="pen" />
-                </span>
-                <h2 class="alfarhan-banner-title">Writings</h2>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "Experiences/index" as any)}
-                class="alfarhan-btn-all"
-              >
-                All →
+                LinkedIn Profile ↗
               </a>
             </div>
-
-            <div class="alfarhan-card-content tadwinat-content">
-              <div class="tadwinat-list">
-                {latestWritings.map((article) => {
-                  const title = article.frontmatter?.title ?? "Untitled"
-                  const dateObj = getDate(cfg, article)
-                  const dateFormatted = dateObj
-                    ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
-                    : ""
-                  return (
-                    <div class="tadwinat-item" key={article.slug}>
-                      <a
-                        href={resolveRelative(fileData.slug!, article.slug!)}
-                        class="tadwinat-title-link"
-                      >
-                        {title}
-                      </a>
-                      <span class="tadwinat-dots" aria-hidden="true" />
-                      <time class="tadwinat-date">{dateFormatted}</time>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Card 2: Snippets */}
-        {latestMicro.length > 0 && (
-          <section class="alfarhan-card-box shatharat-box">
-            <div class="alfarhan-card-banner">
-              <a
-                href={resolveRelative(fileData.slug!, "en/micro/index" as any)}
-                class="alfarhan-banner-right-link"
-              >
-                <span class="alfarhan-icon-badge">
-                  <SectionIcon name="spark" />
-                </span>
-                <h2 class="alfarhan-banner-title">Snippets</h2>
-              </a>
-              <a href={resolveRelative(fileData.slug!, "en/micro/index" as any)} class="alfarhan-btn-all">
-                All →
-              </a>
-            </div>
-
-            <div class="alfarhan-card-content tadwinat-content">
-              <div class="tadwinat-list">
-                {latestMicro.map((article) => {
-                  const title = article.frontmatter?.title ?? "Untitled"
-                  const dateObj = getDate(cfg, article)
-                  const dateFormatted = dateObj
-                    ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
-                    : ""
-                  return (
-                    <div class="tadwinat-item" key={article.slug}>
-                      <a
-                        href={resolveRelative(fileData.slug!, article.slug!)}
-                        class="tadwinat-title-link"
-                      >
-                        {title}
-                      </a>
-                      <span class="tadwinat-dots" aria-hidden="true" />
-                      <time class="tadwinat-date">{dateFormatted}</time>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Card 3: Topics & Areas */}
-        <section class="alfarhan-card-box taxonomy-box">
-          <div class="alfarhan-card-banner">
-            <div class="alfarhan-banner-right">
-              <span class="alfarhan-icon-badge">
-                <SectionIcon name="compass" />
-              </span>
-              <h2 class="alfarhan-banner-title">Topics & Areas</h2>
-            </div>
-            <span class="alfarhan-meta-pill">{categories.length} Fields</span>
           </div>
 
-          <div class="alfarhan-card-content editorial-card-pad">
-            <div class="taxonomy-grid">
+          <div class="field-col-main">
+            {EXPERIENCE_EN.map((item) => (
+              <article class="field-entry-row" key={item.index}>
+                <span class="field-row-index">{item.index}</span>
+                <div class="field-entry-body">
+                  <div class="field-entry-head">
+                    <h3 class="field-entry-title">
+                      {item.role}
+                      <span class="field-entry-org"> — {item.org}</span>
+                    </h3>
+                    <div class="field-entry-badges">
+                      <span class="field-badge badge-blue">{item.type}</span>
+                      {item.current && <span class="field-badge badge-gold">Current</span>}
+                    </div>
+                  </div>
+                  <div class="field-entry-meta">
+                    <time>{item.period}</time>
+                    <span class="meta-dot">·</span>
+                    <span>{item.location}</span>
+                  </div>
+                  <p class="field-entry-summary">{item.summary}</p>
+                  <div class="field-skill-row">
+                    {item.skills.map((skill) => (
+                      <span class="field-skill-tag" key={skill}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Education Section */}
+        <section id="education" class="field-band field-selection">
+          <div class="field-col-start">
+            <div class="field-label field-label-blue">ACADEMIC</div>
+            <h2 class="field-section-title">Education</h2>
+            <p class="field-section-note">
+              From Construction Engineering &amp; sustainability to Applied Mathematics, PDEs, FEM,
+              and Computational Mechanics.
+            </p>
+          </div>
+
+          <div class="field-col-main">
+            {EDUCATION_EN.map((item) => (
+              <article class="field-entry-row" key={item.index}>
+                <span class="field-row-index">{item.index}</span>
+                <div class="field-entry-body">
+                  <div class="field-entry-head">
+                    <h3 class="field-entry-title">{item.institution}</h3>
+                    {item.note && <span class="field-badge badge-gold">{item.note}</span>}
+                  </div>
+                  <div class="field-entry-degree">{item.degree}</div>
+                  <div class="field-entry-meta">
+                    <time>{item.period}</time>
+                  </div>
+                  <p class="field-entry-summary">{item.summary}</p>
+                  <div class="field-skill-row">
+                    {item.skills.map((skill) => (
+                      <span class="field-skill-tag skill-blue" key={skill}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Latest Writings */}
+        {latestWritings.length > 0 && (
+          <section class="field-band field-selection">
+            <div class="field-col-start">
+              <div class="field-label field-label-red">ESSAYS</div>
+              <h2 class="field-section-title">Writings</h2>
+              <p class="field-section-note">
+                Essays, experiments, and technical notes in English.
+              </p>
+              <div class="field-resources">
+                <a
+                  href={resolveRelative(fileData.slug!, "Experiences/index" as any)}
+                  class="field-link-underline"
+                >
+                  All Writings →
+                </a>
+              </div>
+            </div>
+
+            <div class="field-col-main">
+              <ul class="field-post-list">
+                {latestWritings.map((article, idx) => {
+                  const title = article.frontmatter?.title ?? "Untitled"
+                  const dateObj = getDate(cfg, article)
+                  const dateFormatted = dateObj
+                    ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
+                    : ""
+                  return (
+                    <li class="field-post-row" key={article.slug}>
+                      <span class="field-row-index">{String(idx + 1).padStart(2, "0")}</span>
+                      <a
+                        href={resolveRelative(fileData.slug!, article.slug!)}
+                        class="field-post-link"
+                      >
+                        {title}
+                      </a>
+                      <time class="field-post-date">{dateFormatted}</time>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* 6. Snippets */}
+        {latestMicro.length > 0 && (
+          <section class="field-band field-selection">
+            <div class="field-col-start">
+              <div class="field-label field-label-gold">NOTES</div>
+              <h2 class="field-section-title">Snippets</h2>
+              <div class="field-resources">
+                <a
+                  href={resolveRelative(fileData.slug!, "en/micro/index" as any)}
+                  class="field-link-underline"
+                >
+                  All Snippets →
+                </a>
+              </div>
+            </div>
+
+            <div class="field-col-main">
+              <ul class="field-post-list">
+                {latestMicro.map((article, idx) => {
+                  const title = article.frontmatter?.title ?? "Untitled"
+                  const dateObj = getDate(cfg, article)
+                  const dateFormatted = dateObj
+                    ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
+                    : ""
+                  return (
+                    <li class="field-post-row" key={article.slug}>
+                      <span class="field-row-index">{String(idx + 1).padStart(2, "0")}</span>
+                      <a
+                        href={resolveRelative(fileData.slug!, article.slug!)}
+                        class="field-post-link"
+                      >
+                        {title}
+                      </a>
+                      <time class="field-post-date">{dateFormatted}</time>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        {/* 7. Topics & Areas */}
+        <section class="field-band field-selection">
+          <div class="field-col-start">
+            <div class="field-label field-label-blue">FIELDS</div>
+            <h2 class="field-section-title">Topics &amp; Areas</h2>
+            <p class="field-section-note">Core areas of study, writing, and exploration.</p>
+          </div>
+
+          <div class="field-col-main">
+            <div class="field-topics-grid">
               {categories.map((cat) => (
                 <a
                   href={resolveRelative(fileData.slug!, cat.slug as any)}
                   key={cat.slug}
-                  class="taxonomy-tile"
+                  class="field-topic-cell"
                 >
-                  <div class="taxonomy-tile-head">
-                    <span class="taxonomy-tile-icon">
-                      <SectionIcon name={cat.icon} />
-                    </span>
-                    <strong class="taxonomy-tile-name">{cat.name}</strong>
-                  </div>
-                  <span class="taxonomy-tile-desc">{cat.desc}</span>
+                  <span class="field-row-index">{cat.index}</span>
+                  <strong class="field-topic-name">{cat.name}</strong>
+                  <span class="field-topic-desc">{cat.desc}</span>
                 </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Card 4: About */}
-        <section class="alfarhan-card-box about-box">
-          <div class="alfarhan-card-banner">
-            <a
-              href={resolveRelative(fileData.slug!, "About/index" as any)}
-              class="alfarhan-banner-right-link"
-            >
-              <span class="alfarhan-icon-badge">
-                <SectionIcon name="user" />
-              </span>
-              <h2 class="alfarhan-banner-title">About</h2>
-            </a>
-            <a href={resolveRelative(fileData.slug!, "About/index" as any)} class="alfarhan-btn-all">
-              Read More →
-            </a>
-          </div>
-
-          <div class="alfarhan-card-content editorial-card-pad">
-            <h3 class="author-card-name">Hamed Alkhateeb</h3>
-            <p class="author-card-bio">
-              Product Manager &amp; Applied Math Researcher. Documenting ideas, code experiments, and
-              essays.
-            </p>
-
-            <div class="author-social-row">
-              <a
-                href="https://x.com/HamedAlkhateeb5"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="editorial-chip-link"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.005 4.15H5.059z" />
-                </svg>
-                <span>X (Twitter)</span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/hamed-al-khateeb-756661302/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="editorial-chip-link"
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                </svg>
-                <span>LinkedIn</span>
-              </a>
-
-              <a href="/index.xml" class="editorial-chip-link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.467 24 0 22.526 0 20.71s1.476-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z" />
-                </svg>
-                <span>RSS</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        {/* Card 5: Tags */}
+        {/* 8. Tags */}
         {topTags.length > 0 && (
-          <section class="alfarhan-card-box tags-box">
-            <div class="alfarhan-card-banner">
+          <section class="field-band field-tags-band">
+            <div class="field-tags-head">
+              <div class="field-label field-label-gold">INDEX</div>
               <a
                 href={resolveRelative(fileData.slug!, "tags/index" as any)}
-                class="alfarhan-banner-right-link"
+                class="field-link-underline"
               >
-                <span class="alfarhan-icon-badge">
-                  <SectionIcon name="tag" />
-                </span>
-                <h2 class="alfarhan-banner-title">Tags</h2>
-              </a>
-              <a href={resolveRelative(fileData.slug!, "tags/index" as any)} class="alfarhan-btn-all">
                 All Tags →
               </a>
             </div>
-
-            <div class="alfarhan-card-content editorial-card-pad">
-              <div class="editorial-tags-wrap">
-                {topTags.map(([tag, count]) => (
-                  <a
-                    href={resolveRelative(fileData.slug!, `tags/${tag}` as any)}
-                    key={tag}
-                    class="editorial-tag-chip"
-                  >
-                    <span>#{tag.replace(/_/g, " ")}</span>
-                    <span class="editorial-tag-count">{count}</span>
-                  </a>
-                ))}
-              </div>
+            <div class="editorial-tags-wrap">
+              {topTags.map(([tag, count]) => (
+                <a
+                  href={resolveRelative(fileData.slug!, `tags/${tag}` as any)}
+                  key={tag}
+                  class="editorial-tag-chip"
+                >
+                  <span>#{tag.replace(/_/g, " ")}</span>
+                  <span class="editorial-tag-count">{count}</span>
+                </a>
+              ))}
             </div>
           </section>
         )}

@@ -1,0 +1,1002 @@
+/* ==========================================================================
+   Field Editorial Architecture (kareemai.com-inspired)
+   Warm Yellow-Paper Canvas + Crimson Red, Blueprint Blue & Gold Progression
+   1px Dashed Structural Gridlines + 9x9 Crosshair Intersection Ticks
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── 1. Architectural Outer Frame ── */
+.page > #quartz-body > .center > .page-header {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body.is-home-page {
+  background-color: var(--ed-paper) !important;
+  --reading-width: 1120px !important;
+  --content-width: 1120px !important;
+
+  .control-panel-root {
+    display: none !important;
+  }
+}
+
+body.is-home-page .page > #quartz-body > .center {
+  width: 92% !important;
+  max-width: 1120px !important;
+  padding: 0 !important;
+  border-inline: var(--field-rule);
+  background: var(--ed-paper);
+  box-sizing: border-box;
+}
+
+body.is-home-page .page > #quartz-body > .center > .site-main {
+  display: none;
+}
+
+body:not(.is-home-page) .page > #quartz-body > .center {
+  width: 92% !important;
+  max-width: var(--reading-width, 960px) !important;
+  padding: 0 !important;
+  border-inline: var(--field-rule);
+  background: var(--ed-paper);
+  box-sizing: border-box;
+}
+
+body:not(.is-home-page) .site-main,
+body:not(.is-home-page) .page-footer {
+  padding-inline: var(--field-pad);
+  box-sizing: border-box;
+}
+
+/* ── 2. Top Navigation Bar (matching kareemai.com) ── */
+.field-header {
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.field-tri-rule {
+  width: 100%;
+  height: 3px;
+  background: var(--ed-gradient-tri);
+}
+
+.field-header-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 34px);
+  min-height: 80px;
+  padding: 0 var(--field-pad);
+  background: transparent;
+  border: none;
+  border-bottom: var(--field-rule);
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+
+  /* Bottom corner + crosshair ticks */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--ed-tick), var(--ed-tick)) 50% / 1px 100% no-repeat,
+      linear-gradient(var(--ed-tick), var(--ed-tick)) 50% / 100% 1px no-repeat;
+  }
+
+  &::before {
+    left: -5px;
+  }
+
+  &::after {
+    right: -5px;
+  }
+}
+
+.field-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  text-decoration: none !important;
+  color: var(--ed-ink) !important;
+  font-family: var(--font-arabic-display);
+  font-weight: 700;
+  font-size: clamp(17px, 1.48vw, 21px);
+  line-height: 1.2;
+  transition: color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--ed-red) !important;
+  }
+}
+
+[dir="ltr"] .field-brand {
+  font-family: var(--font-english);
+  letter-spacing: -0.025em;
+}
+
+.field-brand-emblem {
+  flex-shrink: 0;
+  display: block;
+}
+
+.field-pages {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 36px);
+}
+
+.field-nav-link {
+  text-decoration: none !important;
+  color: var(--ed-text);
+  font-family: var(--font-arabic-ui);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 4px 0;
+  transition: color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--ed-red);
+  }
+
+  &.is-active {
+    color: var(--ed-ink);
+    font-weight: 600;
+    text-decoration: underline !important;
+    text-decoration-color: var(--ed-red) !important;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+
+[dir="ltr"] .field-nav-link {
+  font-family: var(--font-english);
+}
+
+.field-lang-switch {
+  text-decoration: none !important;
+  color: var(--ed-blue);
+  font-family: var(--font-english);
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 2px;
+  transition: color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--ed-red);
+    text-decoration: underline !important;
+    text-underline-offset: 5px;
+  }
+}
+
+[dir="ltr"] .field-lang-switch {
+  font-family: var(--font-arabic-ui);
+}
+
+.field-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--ed-ink);
+  color: var(--ed-paper) !important;
+  text-decoration: none !important;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 3px;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background: var(--ed-red);
+    color: #ffffff !important;
+  }
+}
+
+[dir="ltr"] .field-contact {
+  font-family: var(--font-english);
+}
+
+.field-header .site-nav-tools {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.field-header .site-nav-tools .search .search-button,
+.field-header .site-nav-tools .darkmode,
+.field-header .reading-settings-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  color: var(--ed-ink) !important;
+
+  &:hover {
+    background: var(--ed-card) !important;
+    border-color: var(--ed-line) !important;
+    color: var(--ed-red) !important;
+  }
+}
+
+/* ── 3. Homepage Architectural Bands & Crosshair Ticks ── */
+.field-home {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.field-band {
+  position: relative;
+  border-bottom: var(--field-rule);
+  box-sizing: border-box;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--ed-tick), var(--ed-tick)) 50% / 1px 100% no-repeat,
+      linear-gradient(var(--ed-tick), var(--ed-tick)) 50% / 100% 1px no-repeat;
+  }
+
+  &::before {
+    left: -5px;
+  }
+
+  &::after {
+    right: -5px;
+  }
+
+  &:last-child {
+    border-bottom: none;
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* ── 4. Hero Section ── */
+.field-hero {
+  padding: clamp(40px, 4.5vw, 72px) var(--field-pad) clamp(26px, 3vw, 48px);
+  text-align: center;
+  background: var(--ed-gradient-warm);
+}
+
+.field-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ed-muted);
+  letter-spacing: 0.02em;
+}
+
+[dir="ltr"] .field-hero-eyebrow {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.field-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+}
+
+.swatch-red {
+  background: var(--ed-red);
+}
+.swatch-blue {
+  background: var(--ed-blue);
+}
+.swatch-yellow {
+  background: var(--ed-yellow);
+}
+
+.field-hero-title {
+  margin: 0 auto 28px;
+  max-width: 18ch;
+  font-family: var(--font-arabic-display);
+  font-size: clamp(36px, 5vw, 66px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ed-ink);
+  text-align: center !important;
+}
+
+[dir="ltr"] .field-hero-title {
+  font-family: var(--font-english);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.field-hero-sub {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(17px, 1.8vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ed-muted);
+  letter-spacing: normal;
+}
+
+.field-hero-plate {
+  width: min(92%, 760px);
+  margin: 0 auto;
+}
+
+.field-hero-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ── 5. Intro & Action Strip ── */
+.field-strip {
+  padding: 28px var(--field-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.field-strip-bio {
+  margin: 0;
+  max-width: 52ch;
+  font-family: var(--font-arabic-ui);
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.75;
+  color: var(--ed-text);
+}
+
+[dir="ltr"] .field-strip-bio {
+  font-family: var(--font-english);
+  line-height: 1.6;
+}
+
+.field-strip-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.field-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ed-ink);
+  color: var(--ed-paper) !important;
+  text-decoration: none !important;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 3px;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    background: var(--ed-red);
+    color: #ffffff !important;
+  }
+}
+
+[dir="ltr"] .field-action {
+  font-family: var(--font-english);
+}
+
+.field-link-underline {
+  color: var(--ed-ink);
+  text-decoration: underline !important;
+  text-decoration-color: var(--ed-line) !important;
+  text-underline-offset: 5px;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--ed-blue);
+    text-decoration-color: var(--ed-blue) !important;
+  }
+}
+
+[dir="ltr"] .field-link-underline {
+  font-family: var(--font-english);
+}
+
+/* ── 6. 2-Column Architectural Split Sections ── */
+.field-selection {
+  display: grid;
+  grid-template-columns: 31% 1fr;
+}
+
+.field-col-start {
+  padding: clamp(32px, 3.6vw, 48px) var(--field-pad);
+  border-inline-end: var(--field-rule);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.field-col-main {
+  padding: clamp(20px, 2.8vw, 36px) var(--field-pad);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ed-muted);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: var(--ed-red);
+    flex-shrink: 0;
+  }
+}
+
+[dir="ltr"] .field-label {
+  font-family: var(--font-code);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.field-label-red::before {
+  background: var(--ed-red);
+}
+.field-label-blue::before {
+  background: var(--ed-blue);
+}
+.field-label-gold::before {
+  background: var(--ed-yellow);
+}
+
+.field-section-title {
+  margin: 0 !important;
+  font-family: var(--font-arabic-display);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ed-ink);
+}
+
+[dir="ltr"] .field-section-title {
+  font-family: var(--font-english);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.field-section-note {
+  margin: 0;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--ed-muted);
+}
+
+[dir="ltr"] .field-section-note {
+  font-family: var(--font-english);
+  line-height: 1.6;
+}
+
+.field-resources {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ── 7. Experience & Education Entries ── */
+.field-entry-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  padding: 22px 0;
+  border-top: var(--field-rule);
+  align-items: start;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 8px;
+  }
+
+  &:last-child {
+    padding-bottom: 8px;
+  }
+}
+
+.field-row-index {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ed-muted);
+  padding-top: 5px;
+  direction: ltr;
+}
+
+.field-entry-body {
+  min-width: 0;
+}
+
+.field-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.field-entry-title {
+  margin: 0 !important;
+  font-family: var(--font-arabic-display);
+  font-size: clamp(18px, 1.45vw, 22px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ed-ink);
+}
+
+[dir="ltr"] .field-entry-title {
+  font-family: var(--font-english);
+  letter-spacing: -0.02em;
+}
+
+.field-entry-org {
+  font-weight: 500;
+  color: var(--ed-blue);
+}
+
+.field-entry-degree {
+  font-family: var(--font-arabic-ui);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ed-red);
+  margin-bottom: 6px;
+}
+
+[dir="ltr"] .field-entry-degree {
+  font-family: var(--font-english);
+}
+
+.field-entry-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.field-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+[dir="ltr"] .field-badge {
+  font-family: var(--font-code);
+  font-size: 11px;
+}
+
+.badge-blue {
+  background: var(--ed-blue-soft);
+  color: var(--ed-blue);
+  border-color: var(--ed-blue-border);
+}
+
+.badge-gold {
+  background: var(--ed-yellow-soft);
+  color: var(--ed-yellow-deep);
+  border-color: var(--ed-yellow-border);
+}
+
+.badge-red {
+  background: var(--ed-red-soft);
+  color: var(--ed-red);
+  border-color: var(--ed-red-border);
+}
+
+.field-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-code);
+  font-size: 0.8rem;
+  color: var(--ed-muted);
+  margin-bottom: 10px;
+}
+
+.field-entry-summary {
+  margin: 0 0 12px 0;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ed-text);
+}
+
+[dir="ltr"] .field-entry-summary {
+  font-family: var(--font-english);
+  line-height: 1.65;
+}
+
+.field-skill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.field-skill-tag {
+  font-family: var(--font-arabic-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  background: var(--ed-card);
+  color: var(--ed-text);
+  border: 1px dashed var(--ed-line);
+  border-radius: 2px;
+}
+
+[dir="ltr"] .field-skill-tag {
+  font-family: var(--font-english);
+}
+
+.field-skill-tag.skill-blue {
+  background: var(--ed-blue-soft);
+  color: var(--ed-blue);
+  border-color: var(--ed-blue-border);
+}
+
+/* ── 8. Metrics / Evidence Strip ── */
+.field-evidence {
+  padding: 26px var(--field-pad);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(28px, 6vw, 72px);
+  flex-wrap: wrap;
+  background: var(--ed-yellow-soft);
+}
+
+.field-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.metric-num {
+  font-family: var(--font-code);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.metric-red {
+  color: var(--ed-red);
+}
+.metric-blue {
+  color: var(--ed-blue);
+}
+.metric-yellow {
+  color: var(--ed-yellow-deep);
+}
+
+.metric-label {
+  font-family: var(--font-arabic-ui);
+  font-size: 0.92rem;
+  color: var(--ed-muted);
+}
+
+/* ── 9. Post, Micro & Poem Lists ── */
+.field-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.field-post-row {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 0;
+  border-top: var(--field-rule);
+
+  &:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+
+  &:last-child {
+    padding-bottom: 6px;
+  }
+}
+
+.field-post-link {
+  text-decoration: none !important;
+  color: var(--ed-ink);
+  font-family: var(--font-arabic-display);
+  font-size: clamp(16px, 1.3vw, 19px);
+  font-weight: 600;
+  line-height: 1.45;
+  transition: color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    color: var(--ed-red);
+  }
+}
+
+[dir="ltr"] .field-post-link {
+  font-family: var(--font-english);
+}
+
+.field-poem-title {
+  font-family: var(--font-arabic);
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+}
+
+.field-post-date {
+  font-family: var(--font-code);
+  font-size: 12px;
+  color: var(--ed-muted);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.field-micro-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-micro-item {
+  padding: 16px 0;
+  border-top: var(--field-rule);
+
+  &:first-child {
+    border-top: none;
+    padding-top: 6px;
+  }
+
+  &:last-child {
+    padding-bottom: 6px;
+  }
+}
+
+.field-micro-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.field-micro-link {
+  text-decoration: none !important;
+  color: inherit;
+  display: block;
+
+  &:hover .field-micro-excerpt {
+    color: var(--ed-blue);
+  }
+}
+
+.field-micro-excerpt {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ed-text);
+  transition: color var(--duration-fast);
+}
+
+/* ── 10. English Topics Grid & Tags Band ── */
+.field-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field-topic-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: var(--field-rule);
+  background: var(--ed-paper);
+  text-decoration: none !important;
+  color: var(--ed-ink);
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+
+  &:hover {
+    background: var(--ed-yellow-soft);
+    border-color: var(--ed-blue);
+
+    .field-topic-name {
+      color: var(--ed-blue);
+    }
+  }
+}
+
+.field-topic-name {
+  font-family: var(--font-english);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ed-ink);
+  transition: color var(--duration-fast);
+}
+
+.field-topic-desc {
+  font-family: var(--font-english);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ed-muted);
+}
+
+.field-tags-band {
+  padding: 28px var(--field-pad);
+}
+
+.field-tags-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* Harmonize article cards with new architectural dashed border */
+.post-single-card,
+.page-container,
+.timeline-month-card,
+.timeline-shadhra-card {
+  border: var(--field-rule) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+
+.post-accent-bar {
+  width: 72px;
+  height: 3px;
+  background: var(--ed-gradient-tri);
+}
+
+/* ── 11. Responsive Breakpoints (matching kareemai.com) ── */
+@media (max-width: 1100px) {
+  .field-contact {
+    display: none !important;
+  }
+
+  .field-header-inner {
+    grid-template-columns: 1fr auto auto auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .field-header-inner {
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: minmax(62px, auto) auto;
+    gap: 0 14px;
+    padding: 0;
+  }
+
+  .field-brand {
+    padding-inline-start: var(--field-pad);
+  }
+
+  .field-header .site-nav-tools {
+    padding-inline-end: var(--field-pad);
+  }
+
+  .field-pages {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 12px var(--field-pad);
+    border-top: var(--field-rule);
+  }
+}
+
+@media (max-width: 840px) {
+  body.is-home-page .page > #quartz-body > .center,
+  body:not(.is-home-page) .page > #quartz-body > .center {
+    width: 96% !important;
+  }
+
+  .field-selection {
+    grid-template-columns: 1fr;
+  }
+
+  .field-col-start {
+    border-inline-end: none;
+    border-bottom: var(--field-rule);
+    padding: 26px var(--field-pad) 20px;
+  }
+
+  .field-col-main {
+    padding: 16px var(--field-pad) 26px;
+  }
+
+  .field-topics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .field-post-row {
+    grid-template-columns: 26px 1fr;
+    gap: 6px 10px;
+  }
+
+  .field-post-date {
+    grid-column: 2;
+  }
+
+  .field-entry-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .field-row-index {
+    padding-top: 0;
+  }
+}

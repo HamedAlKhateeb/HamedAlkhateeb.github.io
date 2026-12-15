@@ -102,30 +102,37 @@ function initReadingSettings() {
   });
 
   const legacyBgMap = {
-    "#f4f0ea": "#f6f7f4",
+    "#f4f0ea": "#faf7ee",
+    "#f6f7f4": "#faf7ee",
     "#faf9f6": "#ffffff",
-    "#ebe7de": "#edf2ef",
-    "#f4ecd8": "#f4efe4",
-    "#181816": "#13181a",
+    "#ebe7de": "#f2ecda",
+    "#edf2ef": "#f2ecda",
+    "#f4ecd8": "#f4ecda",
+    "#f4efe4": "#f4ecda",
+    "#181816": "#17181b",
+    "#13181a": "#17181b",
   };
   const legacyContainerMap = {
-    "#fdfbf7": "#f6f7f4",
-    "#f7f1e1": "#faf6ee",
-    "#22201d": "#1a2124",
+    "#fdfbf7": "#fdfbf4",
+    "#f6f7f4": "#faf7ee",
+    "#f7f1e1": "#f9f3e6",
+    "#faf6ee": "#f9f3e6",
+    "#22201d": "#1d1f23",
+    "#1a2124": "#1d1f23",
   };
   const legacyWidthMap = {
     "950px": "880px",
     "1150px": "1040px",
-    "1400px": "1240px",
+    "1400px": "1200px",
   };
 
   function applySavedPrefs() {
     const isHome =
       (document.body && document.body.classList.contains("is-home-page")) ||
-      document.querySelector(".alfarhan-home-container") !== null;
+      document.querySelector(".field-home") !== null;
     if (isHome) {
-      document.documentElement.style.setProperty("--reading-width", "880px");
-      if (document.body) document.body.style.setProperty("--reading-width", "880px");
+      document.documentElement.style.removeProperty("--reading-width");
+      if (document.body) document.body.style.removeProperty("--reading-width");
       return;
     }
     try {
@@ -153,7 +160,7 @@ function initReadingSettings() {
       applyLineHeight(savedLine === "1.8" ? "1.85" : savedLine);
     } catch (_) {}
     try {
-      const validWidths = ["880px", "1040px", "1240px"];
+      const validWidths = ["880px", "1040px", "1200px"];
       let savedWidth = localStorage.getItem("user-reading-width");
       if (savedWidth && legacyWidthMap[savedWidth]) savedWidth = legacyWidthMap[savedWidth];
       if (!savedWidth || !validWidths.includes(savedWidth)) savedWidth = "880px";
@@ -167,19 +174,19 @@ function initReadingSettings() {
     if (save) {
       try { localStorage.setItem("user-site-bg", bg); } catch (_) {}
     }
-    if (bg === "#13181a" || bg === "#181816") {
+    if (bg === "#17181b" || bg === "#13181a" || bg === "#181816") {
       document.documentElement.setAttribute("saved-theme", "dark");
       try { localStorage.setItem("theme", "dark"); } catch (_) {}
       const curContainer = localStorage.getItem("user-container-bg");
-      if (!curContainer || curContainer === "#ffffff" || curContainer === "#f6f7f4" || curContainer === "#faf6ee") {
-        applyContainerBg("#1a2124", save);
+      if (!curContainer || curContainer === "#ffffff" || curContainer === "#fdfbf4" || curContainer === "#f9f3e6") {
+        applyContainerBg("#1d1f23", save);
       }
-    } else if (bg === "#f4efe4") {
+    } else if (bg === "#f4ecda") {
       document.documentElement.setAttribute("saved-theme", "sepia");
       try { localStorage.setItem("theme", "sepia"); } catch (_) {}
       const curContainer = localStorage.getItem("user-container-bg");
-      if (!curContainer || curContainer === "#1a2124" || curContainer === "#22201d") {
-        applyContainerBg("#faf6ee", save);
+      if (!curContainer || curContainer === "#1d1f23" || curContainer === "#1a2124") {
+        applyContainerBg("#f9f3e6", save);
       }
     } else {
       if (document.documentElement.getAttribute("saved-theme") !== "light") {
@@ -187,8 +194,8 @@ function initReadingSettings() {
         try { localStorage.setItem("theme", "light"); } catch (_) {}
       }
       const curContainer = localStorage.getItem("user-container-bg");
-      if (curContainer === "#1a2124" || curContainer === "#22201d" || curContainer === "#faf6ee") {
-        applyContainerBg("#ffffff", save);
+      if (curContainer === "#1d1f23" || curContainer === "#1a2124" || curContainer === "#f9f3e6") {
+        applyContainerBg("#fdfbf4", save);
       }
     }
     document.querySelectorAll(".site-bg-btn").forEach((b) => {
@@ -231,8 +238,8 @@ function initReadingSettings() {
       localStorage.removeItem("user-site-bg");
       localStorage.removeItem("user-container-bg");
     } catch (_) {}
-    const targetBg = theme === "dark" ? "#13181a" : theme === "sepia" ? "#f4efe4" : "#f6f7f4";
-    const targetCard = theme === "dark" ? "#1a2124" : theme === "sepia" ? "#faf6ee" : "#ffffff";
+    const targetBg = theme === "dark" ? "#17181b" : theme === "sepia" ? "#f4ecda" : "#faf7ee";
+    const targetCard = theme === "dark" ? "#1d1f23" : theme === "sepia" ? "#f9f3e6" : "#fdfbf4";
     document.querySelectorAll(".site-bg-btn").forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-site-bg") === targetBg);
     });
@@ -332,6 +339,50 @@ if (document.readyState === "loading") {
 document.addEventListener("nav", initReadingSettings);
 `
 
+/* Geometric 8-pointed architectural star emblem in Red, Blue & Gold */
+const BrandStarEmblem = () => (
+  <svg
+    class="field-brand-emblem"
+    width="30"
+    height="30"
+    viewBox="0 0 36 36"
+    fill="none"
+    aria-hidden="true"
+  >
+    {/* Outer rotated square (Blue) */}
+    <rect
+      x="7"
+      y="7"
+      width="22"
+      height="22"
+      transform="rotate(45 18 18)"
+      stroke="var(--ed-blue)"
+      stroke-width="1.6"
+      fill="var(--ed-yellow-soft)"
+    />
+    {/* Upright square (Red) */}
+    <rect
+      x="7"
+      y="7"
+      width="22"
+      height="22"
+      stroke="var(--ed-red)"
+      stroke-width="1.6"
+      fill="none"
+    />
+    {/* Inner diamond (Gold) */}
+    <polygon
+      points="18,11 25,18 18,25 11,18"
+      fill="var(--ed-yellow)"
+      fill-opacity="0.32"
+      stroke="var(--ed-yellow-deep)"
+      stroke-width="1.2"
+    />
+    {/* Core center dot (Red) */}
+    <circle cx="18" cy="18" r="2.6" fill="var(--ed-red)" />
+  </svg>
+)
+
 const IconSliders = () => (
   <svg
     class="ui-icon"
@@ -375,25 +426,6 @@ const IconClose = () => (
   </svg>
 )
 
-const IconGlobe = () => (
-  <svg
-    class="nav-svg-icon"
-    width="15"
-    height="15"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.75"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-  </svg>
-)
-
 const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) => {
   const slug = (fileData.slug ?? "").toLowerCase()
   const isEnglish =
@@ -413,6 +445,8 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
         slug.startsWith("personal")))
 
   // Active route states
+  const isHomeAr = slug === "index" || slug === "" || slug === "ar/index" || slug === "ar"
+  const isHomeEn = slug === "en" || slug === "en/index"
   const isMicro = slug.startsWith("ar/micro") || slug === "micro" || slug.startsWith("en/micro")
   const isArticles = slug.startsWith("ar/articles") || slug === "post" || slug.startsWith("post/")
   const isWritings =
@@ -424,23 +458,107 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
   const isPoetry = slug.startsWith("ar/poetry")
   const isAbout = slug.startsWith("about") || slug.startsWith("ar/about")
   const isNewsletter = slug === "ar/newsletter" || slug.startsWith("ar/newsletter")
-  const isTags = slug === "tags" || slug.startsWith("tags/")
+
+  const homeArHref = resolveRelative(fileData.slug!, "index" as FullSlug)
+  const homeEnHref = resolveRelative(fileData.slug!, "en/index" as FullSlug)
+  const expArHref = isHomeAr ? "#experience" : `${homeArHref}#experience`
+  const expEnHref = isHomeEn ? "#experience" : `${homeEnHref}#experience`
 
   return (
-    <header class="site-header alfarhan-header" dir={isEnglish ? "ltr" : "rtl"}>
-      <div class="site-header-inner alfarhan-header-inner">
-        {/* Brand */}
-        <div class="site-brand alfarhan-brand">
-          <a
-            href={resolveRelative(fileData.slug!, (isEnglish ? "en/index" : "index") as FullSlug)}
-            class="brand-link"
-          >
-            <span class="brand-mark" aria-hidden="true" />
-            <span class="brand-name">{isEnglish ? "Hamed Alkhateeb" : "حامد الخطيب"}</span>
-          </a>
-        </div>
+    <header class="site-header field-header" dir={isEnglish ? "ltr" : "rtl"}>
+      <div class="field-tri-rule" aria-hidden="true" />
+      <div class="field-header-inner">
+        {/* 1. Brand (Start) */}
+        <a href={isEnglish ? homeEnHref : homeArHref} class="field-brand">
+          <BrandStarEmblem />
+          <span class="field-brand-name">{isEnglish ? "Hamed Alkhateeb" : "حامد الخطيب"}</span>
+        </a>
 
-        {/* Utility Icon Controls — Uniform 40x40px 1:1 Geometry */}
+        {/* 2. Primary Navigation Links */}
+        <nav
+          class="field-pages"
+          aria-label={isEnglish ? "Main Navigation" : "التنقل الرئيسي"}
+        >
+          {!isEnglish ? (
+            <>
+              <a
+                href={resolveRelative(fileData.slug!, "ar/articles/index" as FullSlug)}
+                class={`field-nav-link ${isArticles ? "is-active" : ""}`}
+                aria-current={isArticles ? "page" : undefined}
+              >
+                الكتابات
+              </a>
+              <a
+                href={resolveRelative(fileData.slug!, "ar/micro/index" as FullSlug)}
+                class={`field-nav-link ${isMicro ? "is-active" : ""}`}
+                aria-current={isMicro ? "page" : undefined}
+              >
+                شذرات
+              </a>
+              <a
+                href={resolveRelative(fileData.slug!, "ar/poetry/index" as FullSlug)}
+                class={`field-nav-link ${isPoetry ? "is-active" : ""}`}
+                aria-current={isPoetry ? "page" : undefined}
+              >
+                ديوان الشعر
+              </a>
+              <a href={expArHref} class="field-nav-link">
+                الخبرة والتعليم
+              </a>
+              <a
+                href={resolveRelative(fileData.slug!, "ar/newsletter" as FullSlug)}
+                class={`field-nav-link ${isNewsletter ? "is-active" : ""}`}
+                aria-current={isNewsletter ? "page" : undefined}
+              >
+                النشرة
+              </a>
+            </>
+          ) : (
+            <>
+              <a
+                href={resolveRelative(fileData.slug!, "Experiences/index" as FullSlug)}
+                class={`field-nav-link ${isWritings ? "is-active" : ""}`}
+                aria-current={isWritings ? "page" : undefined}
+              >
+                Writings
+              </a>
+              <a
+                href={resolveRelative(fileData.slug!, "en/micro/index" as FullSlug)}
+                class={`field-nav-link ${isMicro ? "is-active" : ""}`}
+                aria-current={isMicro ? "page" : undefined}
+              >
+                Snippets
+              </a>
+              <a href={expEnHref} class="field-nav-link">
+                Experience
+              </a>
+              <a
+                href={resolveRelative(fileData.slug!, "About/index" as FullSlug)}
+                class={`field-nav-link ${isAbout ? "is-active" : ""}`}
+                aria-current={isAbout ? "page" : undefined}
+              >
+                About
+              </a>
+            </>
+          )}
+        </nav>
+
+        {/* 3. Language Switcher */}
+        <a
+          href={isEnglish ? homeArHref : homeEnHref}
+          class="field-lang-switch"
+          title={isEnglish ? "النسخة العربية" : "English Version"}
+        >
+          {isEnglish ? "العربية" : "English"}
+        </a>
+
+        {/* 4. Primary Contact CTA (Hidden <= 1100px like kareemai.com) */}
+        <a href="mailto:hsmefh@gmail.com" class="field-contact">
+          <span>{isEnglish ? "Contact" : "راسلني"}</span>
+          <span class="field-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        {/* 5. Utility Controls (Search, Theme Toggle, Reading Settings) */}
         <div class="site-nav-tools header-tools">
           {children}
           <div class="reading-settings-anchor">
@@ -455,92 +573,6 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
             </button>
           </div>
         </div>
-
-        {/* Navigation Links */}
-        <nav
-          class="site-nav alfarhan-nav"
-          aria-label={isEnglish ? "Main Navigation" : "التنقل الرئيسي"}
-        >
-          {!isEnglish ? (
-            <>
-              <a
-                href={resolveRelative(fileData.slug!, "ar/articles/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isArticles ? "is-active" : ""}`}
-                aria-current={isArticles ? "page" : undefined}
-              >
-                <span>تدوينات</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "ar/micro/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isMicro ? "is-active" : ""}`}
-                aria-current={isMicro ? "page" : undefined}
-              >
-                <span>شذرات</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "ar/newsletter" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isNewsletter ? "is-active" : ""}`}
-                aria-current={isNewsletter ? "page" : undefined}
-              >
-                <span>النشرة</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "ar/poetry/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isPoetry ? "is-active" : ""}`}
-                aria-current={isPoetry ? "page" : undefined}
-              >
-                <span>ديوان الشعر</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "en/index" as FullSlug)}
-                class="site-nav-link alfarhan-nav-link lang-switch-link"
-                title="English Version"
-              >
-                <IconGlobe />
-                <span>English</span>
-              </a>
-            </>
-          ) : (
-            <>
-              <a
-                href={resolveRelative(fileData.slug!, "Experiences/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isWritings ? "is-active" : ""}`}
-                aria-current={isWritings ? "page" : undefined}
-              >
-                <span>Writings</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "en/micro/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isMicro ? "is-active" : ""}`}
-                aria-current={isMicro ? "page" : undefined}
-              >
-                <span>Snippets</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "About/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isAbout ? "is-active" : ""}`}
-                aria-current={isAbout ? "page" : undefined}
-              >
-                <span>About</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "tags/index" as FullSlug)}
-                class={`site-nav-link alfarhan-nav-link ${isTags ? "is-active" : ""}`}
-                aria-current={isTags ? "page" : undefined}
-              >
-                <span>Tags</span>
-              </a>
-              <a
-                href={resolveRelative(fileData.slug!, "index" as FullSlug)}
-                class="site-nav-link alfarhan-nav-link lang-switch-link"
-                title="النسخة العربية"
-              >
-                <IconGlobe />
-                <span>العربية</span>
-              </a>
-            </>
-          )}
-        </nav>
       </div>
 
       {/* ── Reading & Display Settings Dialog ── */}
@@ -576,10 +608,10 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               <button
                 type="button"
                 class="site-bg-btn"
-                data-site-bg="#f6f7f4"
-                title={isEnglish ? "Editorial Paper (Default)" : "ورقي هادئ (افتراضي)"}
+                data-site-bg="#faf7ee"
+                title={isEnglish ? "Archival Paper (Default)" : "ورقي دافئ (افتراضي)"}
               >
-                <span class="swatch-circle" style={{ background: "#f6f7f4" }} />
+                <span class="swatch-circle" style={{ background: "#faf7ee" }} />
                 <span class="swatch-name">{isEnglish ? "Paper" : "ورقي"}</span>
               </button>
               <button
@@ -594,28 +626,28 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               <button
                 type="button"
                 class="site-bg-btn"
-                data-site-bg="#edf2ef"
-                title={isEnglish ? "Soft Mist" : "ضبابي ناعم"}
+                data-site-bg="#f2ecda"
+                title={isEnglish ? "Warm Cream" : "كريمي"}
               >
-                <span class="swatch-circle" style={{ background: "#edf2ef" }} />
-                <span class="swatch-name">{isEnglish ? "Mist" : "ضبابي"}</span>
+                <span class="swatch-circle" style={{ background: "#f2ecda" }} />
+                <span class="swatch-name">{isEnglish ? "Cream" : "كريمي"}</span>
               </button>
               <button
                 type="button"
                 class="site-bg-btn"
-                data-site-bg="#f4efe4"
+                data-site-bg="#f4ecda"
                 title={isEnglish ? "Warm Sepia" : "سيبيا دافئ"}
               >
-                <span class="swatch-circle" style={{ background: "#f4efe4" }} />
+                <span class="swatch-circle" style={{ background: "#f4ecda" }} />
                 <span class="swatch-name">{isEnglish ? "Sepia" : "سيبيا"}</span>
               </button>
               <button
                 type="button"
                 class="site-bg-btn"
-                data-site-bg="#13181a"
-                title={isEnglish ? "Night Slate" : "داكن ليلي"}
+                data-site-bg="#17181b"
+                title={isEnglish ? "Night Charcoal" : "داكن ليلي"}
               >
-                <span class="swatch-circle" style={{ background: "#13181a" }} />
+                <span class="swatch-circle" style={{ background: "#17181b" }} />
                 <span class="swatch-name">{isEnglish ? "Dark" : "داكن"}</span>
               </button>
             </div>
@@ -630,6 +662,15 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               <button
                 type="button"
                 class="container-bg-btn"
+                data-container-bg="#fdfbf4"
+                title={isEnglish ? "Warm Paper Surface" : "سطح ورقي دافئ"}
+              >
+                <span class="swatch-box" style={{ background: "#fdfbf4" }} />
+                <span class="swatch-name">{isEnglish ? "Paper" : "ورقي"}</span>
+              </button>
+              <button
+                type="button"
+                class="container-bg-btn"
                 data-container-bg="#ffffff"
                 title={isEnglish ? "Pure White Surface" : "سطح أبيض ناصع"}
               >
@@ -639,28 +680,19 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               <button
                 type="button"
                 class="container-bg-btn"
-                data-container-bg="#f6f7f4"
-                title={isEnglish ? "Editorial Paper Surface" : "سطح ورقي هادئ"}
-              >
-                <span class="swatch-box" style={{ background: "#f6f7f4" }} />
-                <span class="swatch-name">{isEnglish ? "Paper" : "ورقي"}</span>
-              </button>
-              <button
-                type="button"
-                class="container-bg-btn"
-                data-container-bg="#faf6ee"
+                data-container-bg="#f9f3e6"
                 title={isEnglish ? "Warm Sepia Surface" : "سطح سيبيا دافئ"}
               >
-                <span class="swatch-box" style={{ background: "#faf6ee" }} />
+                <span class="swatch-box" style={{ background: "#f9f3e6" }} />
                 <span class="swatch-name">{isEnglish ? "Sepia" : "سيبيا"}</span>
               </button>
               <button
                 type="button"
                 class="container-bg-btn"
-                data-container-bg="#1a2124"
-                title={isEnglish ? "Dark Slate Surface" : "سطح داكن"}
+                data-container-bg="#1d1f23"
+                title={isEnglish ? "Dark Surface" : "سطح داكن"}
               >
-                <span class="swatch-box" style={{ background: "#1a2124" }} />
+                <span class="swatch-box" style={{ background: "#1d1f23" }} />
                 <span class="swatch-name">{isEnglish ? "Dark" : "داكن"}</span>
               </button>
               <button
@@ -739,7 +771,7 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               <button type="button" class="reading-width-btn" data-width="1040px">
                 {isEnglish ? "Medium" : "متوسط"}
               </button>
-              <button type="button" class="reading-width-btn" data-width="1240px">
+              <button type="button" class="reading-width-btn" data-width="1200px">
                 {isEnglish ? "Wide" : "واسع"}
               </button>
             </div>
