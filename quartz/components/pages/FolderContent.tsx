@@ -293,6 +293,11 @@ export default ((opts?: Partial<FolderContentOptions>) => {
               )
             })}
           </div>
+          <nav
+            id="micro-pagination-controls"
+            class="field-pagination"
+            aria-label={isEnMicro ? "Snippets pagination" : "تصفح صفحات الشذرات"}
+          />
         </div>
       )
     }
@@ -413,6 +418,11 @@ export default ((opts?: Partial<FolderContentOptions>) => {
               </div>
             ))}
           </div>
+          <nav
+            id="articles-pagination-controls"
+            class="field-pagination"
+            aria-label={isRtl ? "تصفح صفحات التدوينات" : "Articles pagination"}
+          />
         </div>
       )
     }
@@ -520,26 +530,6 @@ export default ((opts?: Partial<FolderContentOptions>) => {
   FolderContent.css = concatenateResources(style, PageList.css)
   FolderContent.afterDOMLoaded = `
 ${paginationScript}
-
-document.addEventListener("nav", () => {
-  const chips = document.querySelectorAll(".topic-chip");
-  if (!chips.length) return;
-  chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      chips.forEach((c) => c.classList.remove("active", "is-active"));
-      chip.classList.add("active");
-      const kind = chip.getAttribute("data-kind");
-      const items = document.querySelectorAll(".timeline-shadhra-block, .micro-tl-item");
-      items.forEach((item) => {
-        if (kind === "all" || item.getAttribute("data-kind") === kind) {
-          item.style.display = "flex";
-        } else {
-          item.style.display = "none";
-        }
-      });
-    });
-  });
-});
 ${aldiwanClientScript}
 `
   return FolderContent

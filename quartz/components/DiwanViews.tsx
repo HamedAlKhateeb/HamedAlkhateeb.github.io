@@ -253,6 +253,12 @@ export const AldiwanIndexView = ({
           )
         })}
       </section>
+
+      <nav
+        id="diwan-pagination-controls"
+        class="field-pagination"
+        aria-label="تصفح صفحات القصائد"
+      />
     </div>
   )
 }
@@ -478,46 +484,7 @@ export const aldiwanClientScript = `
   }
 
   function initAldiwanUI() {
-    // 1. Diwan Index Topic Filters
-    const filterChips = document.querySelectorAll(".aldiwan-filter-chip[data-diwan-topic]");
-    if (filterChips.length) {
-      filterChips.forEach((chip) => {
-        if (chip.dataset.bound === "1") return;
-        chip.dataset.bound = "1";
-        chip.addEventListener("click", () => {
-          filterChips.forEach((c) => c.classList.remove("active"));
-          chip.classList.add("active");
-          const topic = chip.getAttribute("data-diwan-topic");
-          const rows = document.querySelectorAll(".aldiwan-poem-row");
-          rows.forEach((row) => {
-            if (topic === "all" || row.getAttribute("data-diwan-topic") === topic) {
-              row.style.display = "";
-            } else {
-              row.style.display = "none";
-            }
-          });
-        });
-      });
-    }
-
-    // 1b. Chronological Sort Toggle (الأحدث أولاً / الأقدم أولاً)
-    const sortBtn = document.querySelector(".aldiwan-sort-toggle");
-    if (sortBtn && sortBtn.dataset.bound !== "1") {
-      sortBtn.dataset.bound = "1";
-      sortBtn.addEventListener("click", () => {
-        const feed = document.querySelector(".aldiwan-poems-feed");
-        if (!feed) return;
-        const currentDir = sortBtn.getAttribute("data-diwan-sort") || "desc";
-        const nextDir = currentDir === "desc" ? "asc" : "desc";
-        sortBtn.setAttribute("data-diwan-sort", nextDir);
-        const label = sortBtn.querySelector(".aldiwan-sort-label");
-        if (label) {
-          label.textContent = nextDir === "desc" ? "الأحدث أولاً ↓" : "الأقدم أولاً ↑";
-        }
-        const rows = Array.from(feed.querySelectorAll(".aldiwan-poem-row"));
-        rows.reverse().forEach((row) => feed.appendChild(row));
-      });
-    }
+    // 1. Diwan Index Topic Filters & Sort are managed with 10-per-page pagination in pagination.inline.ts
 
     // 2. Single Poem Tools
     const tashkeelBtn = document.querySelector('[data-aldiwan-action="tashkeel"]');
