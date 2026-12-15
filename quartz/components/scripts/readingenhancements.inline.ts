@@ -244,16 +244,29 @@ document.addEventListener("nav", () => {
     window.addCleanup(() => copyBtn.removeEventListener("click", copyHandler))
   }
 
-  // Share selected text to LinkedIn
+  // Share selected text to LinkedIn (mobile-safe via Web Share / share-offsite)
   const shareLiBtn = document.getElementById("sel-share-li") as HTMLButtonElement | null
   if (shareLiBtn) {
-    const liHandler = () => {
+    const liHandler = async () => {
       const text = getSelectedText()
       if (!text) return
       const asciiUrl = getCleanAsciiUrl()
       const title = getPageTitle()
       const postBody = title ? `"${text}"\n\n— ${title}\n${asciiUrl}` : `"${text}"\n\n${asciiUrl}`
-      const liUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postBody)}`
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      if (isMobile && typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: title || document.title, text: postBody, url: asciiUrl })
+          hidePopover()
+          window.getSelection()?.removeAllRanges()
+          return
+        } catch {
+          // User cancelled or share failed; fall through to LinkedIn share-offsite URL
+        }
+      }
+      const liUrl = isMobile
+        ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(asciiUrl)}`
+        : `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(postBody)}`
       window.open(liUrl, "_blank", "noopener,noreferrer")
       hidePopover()
       window.getSelection()?.removeAllRanges()

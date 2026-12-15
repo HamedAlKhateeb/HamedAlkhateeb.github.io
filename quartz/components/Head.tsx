@@ -53,12 +53,12 @@ export default (() => {
     const frontmatterImage = fileData.frontmatter?.cover ?? fileData.frontmatter?.image
     const resolveOgImage = (img: string): string => {
       // absolute URL already → use as-is (LinkedIn requires absolute https)
-      if (/^https?:\/\//i.test(img)) return img
+      if (/^https?:\/\//i.test(img)) return encodeURI(img)
       // protocol-relative → force https
-      if (img.startsWith("//")) return `https:${img}`
-      // root-relative or vault-relative → join with origin
+      if (img.startsWith("//")) return encodeURI(`https:${img}`)
+      // root-relative or vault-relative → join with origin and percent-encode spaces/Arabic
       const clean = img.startsWith("/") ? img : `/${img}`
-      return `${origin}${clean}`
+      return `${origin}${encodeURI(clean)}`
     }
     // Default: JPG 1200x630 — لينكدإن لا يدعم WebP/AVIF بشكل موثوق، فاستخدم JPG دائمًا
     // أي صورة غلاف بصيغة غير مدعومة (webp/avif) تُستبدل بالصورة الافتراضية حتى لا تنكسر المعاينة

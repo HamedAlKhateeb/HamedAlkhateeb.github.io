@@ -331,13 +331,40 @@ body:not(.is-home-page) .page-footer {
 
 .field-hero-title {
   margin: 0 auto 28px;
-  max-width: 18ch;
+  max-width: 24ch;
   font-family: var(--font-arabic-display);
-  font-size: clamp(36px, 5vw, 66px);
+  font-size: clamp(30px, 4.2vw, 56px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--ed-ink);
   text-align: center !important;
+}
+
+.field-hero-motto {
+  font-family: var(--font-arabic) !important;
+  font-size: clamp(26px, 3.6vw, 48px) !important;
+  font-weight: 700 !important;
+  line-height: 1.48 !important;
+  max-width: 28ch !important;
+  letter-spacing: 0 !important;
+}
+
+.field-hero-motto-ar {
+  display: block;
+  font-family: var(--font-arabic) !important;
+  font-size: clamp(24px, 3.2vw, 42px);
+  font-weight: 700;
+  line-height: 1.48;
+  letter-spacing: 0;
+}
+
+.field-sub-hero {
+  padding-bottom: clamp(32px, 3.5vw, 48px);
+}
+
+.field-sub-hero-actions {
+  justify-content: center;
+  margin-top: 8px;
 }
 
 [dir="ltr"] .field-hero-title {
@@ -843,6 +870,186 @@ body:not(.is-home-page) .page-footer {
   line-height: 1.75;
   color: var(--ed-text);
   transition: color var(--duration-fast);
+}
+
+/* ── 9b. Rectangular Article & Shatharat Cards with Flush Edge-to-Edge Thumbnail ── */
+.field-rect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-rect-card {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  align-items: stretch;
+  border: 1px solid var(--ed-line);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  text-decoration: none !important;
+  color: var(--ed-ink);
+  min-height: 112px;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+
+  &:hover {
+    border-color: var(--ed-red);
+    background: var(--ed-yellow-soft);
+
+    .field-rect-title {
+      color: var(--ed-red);
+    }
+
+    .field-rect-thumb-img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.field-rect-thumb {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 112px;
+  overflow: hidden;
+  border-inline-end: 1px solid var(--ed-line);
+  background: var(--ed-card);
+  flex-shrink: 0;
+}
+
+.field-rect-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms var(--ease-standard);
+}
+
+.field-card-thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  .fallback-pattern {
+    position: absolute;
+    width: 108px;
+    height: 108px;
+  }
+
+  .fallback-label {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-arabic-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--bg-surface);
+    border: 1px dashed currentColor;
+  }
+
+  &.thumb-red {
+    background: var(--ed-red-soft);
+    color: var(--ed-red);
+  }
+
+  &.thumb-blue {
+    background: var(--ed-blue-soft);
+    color: var(--ed-blue);
+  }
+
+  &.thumb-gold {
+    background: var(--ed-yellow-soft);
+    color: var(--ed-yellow-deep);
+  }
+}
+
+[dir="ltr"] .field-card-thumb-fallback .fallback-label {
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+}
+
+.field-rect-body {
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-rect-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.field-rect-title {
+  margin: 0 !important;
+  font-family: var(--font-arabic-display);
+  font-size: clamp(17px, 1.4vw, 20px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ed-ink);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+[dir="ltr"] .field-rect-title {
+  font-family: var(--font-english);
+  letter-spacing: -0.015em;
+}
+
+.field-rect-excerpt {
+  margin: 0;
+  font-family: var(--font-arabic-ui);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ed-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[dir="ltr"] .field-rect-excerpt {
+  font-family: var(--font-english);
+}
+
+@media (max-width: 600px) {
+  .field-rect-card {
+    grid-template-columns: 104px 1fr;
+    min-height: 98px;
+  }
+
+  .field-rect-thumb {
+    min-height: 98px;
+  }
+
+  .field-rect-body {
+    padding: 12px 14px;
+  }
+
+  .field-rect-title {
+    font-size: 16px;
+  }
+}
+
+/* Keep in-article images visually balanced and fast */
+.post-content img {
+  max-width: 100%;
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 /* ── 10. English Topics Grid & Tags Band ── */

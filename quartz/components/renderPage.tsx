@@ -302,7 +302,13 @@ export function renderPage(
   const lang = isArabic ? "ar" : "en"
   const direction = isArabic ? "rtl" : "ltr"
   const isArticle = !slug.endsWith("index")
-  const isHome = slug === "index" || slug === "" || slug === "en" || slug === "en/index"
+  const isHome =
+    slug === "index" ||
+    slug === "" ||
+    slug === "en" ||
+    slug === "en/index" ||
+    slug === "ar/experience" ||
+    slug === "en/experience"
   const doc = (
     <html lang={lang} dir={direction} prefix="og: http://ogp.me/ns#">
       <Head {...componentData} />

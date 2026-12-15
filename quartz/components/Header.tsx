@@ -458,11 +458,12 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
   const isPoetry = slug.startsWith("ar/poetry")
   const isAbout = slug.startsWith("about") || slug.startsWith("ar/about")
   const isNewsletter = slug === "ar/newsletter" || slug.startsWith("ar/newsletter")
+  const isExperience = slug === "ar/experience" || slug === "en/experience"
 
   const homeArHref = resolveRelative(fileData.slug!, "index" as FullSlug)
   const homeEnHref = resolveRelative(fileData.slug!, "en/index" as FullSlug)
-  const expArHref = isHomeAr ? "#experience" : `${homeArHref}#experience`
-  const expEnHref = isHomeEn ? "#experience" : `${homeEnHref}#experience`
+  const expArHref = resolveRelative(fileData.slug!, "ar/experience" as FullSlug)
+  const expEnHref = resolveRelative(fileData.slug!, "en/experience" as FullSlug)
 
   return (
     <header class="site-header field-header" dir={isEnglish ? "ltr" : "rtl"}>
@@ -502,7 +503,11 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               >
                 ديوان الشعر
               </a>
-              <a href={expArHref} class="field-nav-link">
+              <a
+                href={expArHref}
+                class={`field-nav-link ${isExperience ? "is-active" : ""}`}
+                aria-current={isExperience ? "page" : undefined}
+              >
                 الخبرة والتعليم
               </a>
               <a
@@ -529,7 +534,11 @@ const Header: QuartzComponent = ({ children, fileData }: QuartzComponentProps) =
               >
                 Snippets
               </a>
-              <a href={expEnHref} class="field-nav-link">
+              <a
+                href={expEnHref}
+                class={`field-nav-link ${isExperience ? "is-active" : ""}`}
+                aria-current={isExperience ? "page" : undefined}
+              >
                 Experience
               </a>
               <a

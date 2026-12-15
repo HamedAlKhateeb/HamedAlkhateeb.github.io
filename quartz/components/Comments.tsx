@@ -37,7 +37,8 @@ export default ((opts: Options) => {
         slug.startsWith("culture/") ||
         slug.startsWith("en/")) &&
       !slug.endsWith("/index") &&
-      slug !== "en"
+      slug !== "en" &&
+      slug !== "en/experience"
 
     const isAllowed = isArabicArticle || isMicro || isPoetry || isEnglishArticle
 

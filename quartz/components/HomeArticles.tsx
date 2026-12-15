@@ -1,7 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { resolveRelative } from "../util/path"
+import { FullSlug, resolveRelative } from "../util/path"
 import { getDate } from "./Date"
-import { EXPERIENCE_EN, EDUCATION_EN } from "./profileData"
 
 const HeroGeometricPlateEn = () => (
   <div class="field-hero-plate" aria-hidden="true">
@@ -80,6 +79,17 @@ const HeroGeometricPlateEn = () => (
   </div>
 )
 
+const FallbackThumbEn = ({ label, variant }: { label: string; variant: "red" | "blue" | "gold" }) => (
+  <div class={`field-card-thumb-fallback thumb-${variant}`} aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" class="fallback-pattern">
+      <circle cx="60" cy="60" r="38" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.45" />
+      <rect x="34" y="34" width="52" height="52" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+      <rect x="34" y="34" width="52" height="52" transform="rotate(45 60 60)" stroke="currentColor" stroke-width="1" opacity="0.35" />
+    </svg>
+    <span class="fallback-label">{label}</span>
+  </div>
+)
+
 export default (() => {
   const HomeArticles: QuartzComponent = (props: QuartzComponentProps) => {
     const { fileData, allFiles, cfg } = props
@@ -92,6 +102,7 @@ export default (() => {
           page.slug &&
           page.slug !== "index" &&
           page.slug !== "en" &&
+          page.slug.toLowerCase() !== "en/experience" &&
           !page.slug.endsWith("/index") &&
           !page.slug.startsWith("tags/") &&
           !page.slug.toLowerCase().startsWith("ar/"),
@@ -162,12 +173,14 @@ export default (() => {
             <span class="field-swatch swatch-red" />
             <span class="field-swatch swatch-blue" />
             <span class="field-swatch swatch-yellow" />
-            <span>APPLIED MATH · PRODUCT · WRITING</span>
+            <span>HAMED ALKHATEEB</span>
           </div>
           <h1 class="field-hero-title">
-            Hamed Alkhateeb
+            <span class="field-hero-motto-ar" dir="rtl" lang="ar">
+              أتوق إلى العلا في كل حالِ .. ولا أخشى من الأمر المحالِ
+            </span>
             <span class="field-hero-sub">
-              Product Management, Applied Mathematics &amp; Digital Writing
+              Aspiring to the heights in every state — fearless of the impossible.
             </span>
           </h1>
           <HeroGeometricPlateEn />
@@ -181,109 +194,20 @@ export default (() => {
             technical writing.
           </p>
           <div class="field-strip-actions">
-            <a href="mailto:hsmefh@gmail.com" class="field-action">
-              <span>Get in touch</span>
-              <span aria-hidden="true">↗</span>
+            <a
+              href={resolveRelative(fileData.slug!, "en/experience" as FullSlug)}
+              class="field-action"
+            >
+              <span>Experience &amp; Education</span>
+              <span aria-hidden="true">→</span>
             </a>
-            <a href="#experience" class="field-link-underline">
-              Experience &amp; Education ↓
+            <a href="mailto:hsmefh@gmail.com" class="field-link-underline">
+              Get in touch ↗
             </a>
           </div>
         </section>
 
-        {/* 3. Experience Section */}
-        <section id="experience" class="field-band field-selection">
-          <div class="field-col-start">
-            <div class="field-label field-label-red">CAREER</div>
-            <h2 class="field-section-title">Experience</h2>
-            <p class="field-section-note">
-              Combining product management, quality assurance, and user-centered technical writing.
-            </p>
-            <div class="field-resources">
-              <a
-                href="https://www.linkedin.com/in/hamed-al-khateeb-756661302/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="field-link-underline"
-              >
-                LinkedIn Profile ↗
-              </a>
-            </div>
-          </div>
-
-          <div class="field-col-main">
-            {EXPERIENCE_EN.map((item) => (
-              <article class="field-entry-row" key={item.index}>
-                <span class="field-row-index">{item.index}</span>
-                <div class="field-entry-body">
-                  <div class="field-entry-head">
-                    <h3 class="field-entry-title">
-                      {item.role}
-                      <span class="field-entry-org"> — {item.org}</span>
-                    </h3>
-                    <div class="field-entry-badges">
-                      <span class="field-badge badge-blue">{item.type}</span>
-                      {item.current && <span class="field-badge badge-gold">Current</span>}
-                    </div>
-                  </div>
-                  <div class="field-entry-meta">
-                    <time>{item.period}</time>
-                    <span class="meta-dot">·</span>
-                    <span>{item.location}</span>
-                  </div>
-                  <p class="field-entry-summary">{item.summary}</p>
-                  <div class="field-skill-row">
-                    {item.skills.map((skill) => (
-                      <span class="field-skill-tag" key={skill}>
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 4. Education Section */}
-        <section id="education" class="field-band field-selection">
-          <div class="field-col-start">
-            <div class="field-label field-label-blue">ACADEMIC</div>
-            <h2 class="field-section-title">Education</h2>
-            <p class="field-section-note">
-              From Construction Engineering &amp; sustainability to Applied Mathematics, PDEs, FEM,
-              and Computational Mechanics.
-            </p>
-          </div>
-
-          <div class="field-col-main">
-            {EDUCATION_EN.map((item) => (
-              <article class="field-entry-row" key={item.index}>
-                <span class="field-row-index">{item.index}</span>
-                <div class="field-entry-body">
-                  <div class="field-entry-head">
-                    <h3 class="field-entry-title">{item.institution}</h3>
-                    {item.note && <span class="field-badge badge-gold">{item.note}</span>}
-                  </div>
-                  <div class="field-entry-degree">{item.degree}</div>
-                  <div class="field-entry-meta">
-                    <time>{item.period}</time>
-                  </div>
-                  <p class="field-entry-summary">{item.summary}</p>
-                  <div class="field-skill-row">
-                    {item.skills.map((skill) => (
-                      <span class="field-skill-tag skill-blue" key={skill}>
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 5. Latest Writings */}
+        {/* 3. Latest Writings — Rectangular Cards with Flush Thumbnails */}
         {latestWritings.length > 0 && (
           <section class="field-band field-selection">
             <div class="field-col-start">
@@ -303,32 +227,57 @@ export default (() => {
             </div>
 
             <div class="field-col-main">
-              <ul class="field-post-list">
+              <div class="field-rect-list">
                 {latestWritings.map((article, idx) => {
                   const title = article.frontmatter?.title ?? "Untitled"
+                  const thumb = (article.frontmatter?.image ?? article.frontmatter?.cover) as
+                    | string
+                    | undefined
+                  const desc =
+                    (article.frontmatter?.description as string | undefined) ??
+                    (article.description ? article.description.slice(0, 140) : "")
                   const dateObj = getDate(cfg, article)
                   const dateFormatted = dateObj
                     ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
                     : ""
+                  const idxLabel = String(idx + 1).padStart(2, "0")
+
                   return (
-                    <li class="field-post-row" key={article.slug}>
-                      <span class="field-row-index">{String(idx + 1).padStart(2, "0")}</span>
-                      <a
-                        href={resolveRelative(fileData.slug!, article.slug!)}
-                        class="field-post-link"
-                      >
-                        {title}
-                      </a>
-                      <time class="field-post-date">{dateFormatted}</time>
-                    </li>
+                    <a
+                      href={resolveRelative(fileData.slug!, article.slug!)}
+                      class="field-rect-card"
+                      key={article.slug}
+                    >
+                      <div class="field-rect-thumb">
+                        {thumb ? (
+                          <img
+                            src={thumb}
+                            alt={title}
+                            loading="lazy"
+                            decoding="async"
+                            class="field-rect-thumb-img"
+                          />
+                        ) : (
+                          <FallbackThumbEn label={idxLabel} variant={idx % 2 === 0 ? "red" : "blue"} />
+                        )}
+                      </div>
+                      <div class="field-rect-body">
+                        <div class="field-rect-meta">
+                          <span class="field-row-index">{idxLabel}</span>
+                          {dateFormatted && <time class="field-post-date">{dateFormatted}</time>}
+                        </div>
+                        <h3 class="field-rect-title">{title}</h3>
+                        {desc && <p class="field-rect-excerpt">{desc}</p>}
+                      </div>
+                    </a>
                   )
                 })}
-              </ul>
+              </div>
             </div>
           </section>
         )}
 
-        {/* 6. Snippets */}
+        {/* 4. Snippets — Rectangular Cards with Flush Thumbnails */}
         {latestMicro.length > 0 && (
           <section class="field-band field-selection">
             <div class="field-col-start">
@@ -345,32 +294,56 @@ export default (() => {
             </div>
 
             <div class="field-col-main">
-              <ul class="field-post-list">
+              <div class="field-rect-list">
                 {latestMicro.map((article, idx) => {
-                  const title = article.frontmatter?.title ?? "Untitled"
+                  const title = article.frontmatter?.title ?? "Snippet"
+                  const thumb = (article.frontmatter?.image ?? article.frontmatter?.cover) as
+                    | string
+                    | undefined
                   const dateObj = getDate(cfg, article)
                   const dateFormatted = dateObj
                     ? `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(dateObj.getDate()).padStart(2, "0")}`
                     : ""
+                  const text = article.text ?? article.description ?? ""
+                  const cleanText = text.replace(/^[#>\s-]+/gm, "").trim().slice(0, 140)
+                  const idxLabel = String(idx + 1).padStart(2, "0")
+
                   return (
-                    <li class="field-post-row" key={article.slug}>
-                      <span class="field-row-index">{String(idx + 1).padStart(2, "0")}</span>
-                      <a
-                        href={resolveRelative(fileData.slug!, article.slug!)}
-                        class="field-post-link"
-                      >
-                        {title}
-                      </a>
-                      <time class="field-post-date">{dateFormatted}</time>
-                    </li>
+                    <a
+                      href={resolveRelative(fileData.slug!, article.slug!)}
+                      class="field-rect-card field-rect-card-micro"
+                      key={article.slug}
+                    >
+                      <div class="field-rect-thumb">
+                        {thumb ? (
+                          <img
+                            src={thumb}
+                            alt={title}
+                            loading="lazy"
+                            decoding="async"
+                            class="field-rect-thumb-img"
+                          />
+                        ) : (
+                          <FallbackThumbEn label={idxLabel} variant="gold" />
+                        )}
+                      </div>
+                      <div class="field-rect-body">
+                        <div class="field-rect-meta">
+                          <span class="field-badge badge-gold">NOTE</span>
+                          {dateFormatted && <time class="field-post-date">{dateFormatted}</time>}
+                        </div>
+                        <h3 class="field-rect-title">{title}</h3>
+                        {cleanText && <p class="field-rect-excerpt">{cleanText}…</p>}
+                      </div>
+                    </a>
                   )
                 })}
-              </ul>
+              </div>
             </div>
           </section>
         )}
 
-        {/* 7. Topics & Areas */}
+        {/* 5. Topics & Areas */}
         <section class="field-band field-selection">
           <div class="field-col-start">
             <div class="field-label field-label-blue">FIELDS</div>
@@ -395,7 +368,7 @@ export default (() => {
           </div>
         </section>
 
-        {/* 8. Tags */}
+        {/* 6. Tags */}
         {topTags.length > 0 && (
           <section class="field-band field-tags-band">
             <div class="field-tags-head">

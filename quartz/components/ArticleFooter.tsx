@@ -29,7 +29,9 @@ const ArticleFooter: QuartzComponent = (props: QuartzComponentProps) => {
     slug.startsWith("tags/") ||
     isPoetry ||
     isMicro ||
-    slug === "about"
+    slug === "about" ||
+    slug === "ar/experience" ||
+    slug === "en/experience"
   ) {
     return null
   }
