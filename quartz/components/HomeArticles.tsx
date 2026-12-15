@@ -253,7 +253,7 @@ export default (() => {
                           <img
                             src={thumb}
                             alt={title}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
                             class="field-rect-thumb-img"
                           />
@@ -319,7 +319,7 @@ export default (() => {
                           <img
                             src={thumb}
                             alt={title}
-                            loading="lazy"
+                            loading="eager"
                             decoding="async"
                             class="field-rect-thumb-img"
                           />
